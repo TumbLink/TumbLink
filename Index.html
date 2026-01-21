@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<!--HTML-->
+<html lang="es">
+<!--HEAD-->
+  <head>
+  <meta charset="UTF-8">  
+  <meta name="viewport" content="width=device-width, initial-scale=1">  
+  <title>Tumblink</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+
+<!--STYLE CSS-->
+   <style>
+     /* --------------------------------------------------
+       Ajustes generales y variables de color
+       -------------------------------------------------- */
+      :root {
+      --color-bg:     #000000;
+      --color-accent: #ffffff;
+      --bg-services:  #1f2a3a;
+      --bg-about:     #223449;
+      --bg-achieve:   #1b2635;
+      --bg-gallery:   #283447;
+      --bg-quotes:    #1f2f3f;
+      --bg-contact:   #1a2735;
+      --text-light:   #ffffff;
+     }
+
+     * {
+      box-sizing: border-box;   /* Incluye padding/border en el tamaño */
+      margin: 0;                /* Elimina márgenes por defecto */
+      padding: 0;               /* Elimina padding por defecto */
+     }
+     html {
+      scroll-behavior: smooth;  /* Desplazamiento suave */
+     }
+     body {
+        
+      font-family: 'Montserrat', sans-serif;
+      background: url('tumblinkpisaje.png') center center / cover no-repeat; 
+      color: var(--text-light);
+     }
+
+    
+
+     /* --------------------------------------------------
+       Header compacto y menú
+       -------------------------------------------------- */
+     header {
+        
+     position: fixed;
+     top: 0; 
+     left: 0;
+     width: 100%;              /* Ocupa todo el ancho */
+     height: 110px;            /* 🔧 Esta es la línea corregida */
+     padding: 0 20px;
+     background: rgba(0,0,0,0.7); /* Fondo negro semi-transparente */
+     overflow: visible;
+     display: flex;
+     align-items: center;
+     justify-content: flex-start;
+     gap: 16px;
+     z-index: 1000;
+     box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+     }
+     /* Empuja el nav para que ocupe el espacio central */
+     header nav {
+     margin-left: auto;         /* empuja nav hacia la derecha */
+     }
+      /* El UL del nav en fila */
+     header nav ul {
+     display: flex;
+     gap: 12px;
+     list-style: none;
+     margin: 0;
+     padding: 0;
+     }
+     header img {
+      /* position: absolute; por el momento lo dejamos descativado este y los tres de abajo*/
+      /* top: 45%;                /* Centrado vertical dentro del header */
+      /* left: 8%;                /* Colocado al 8% desde la izquierda */
+      /* transform: translate(-50%, -50%); */
+      width: 90px;            /* Ancho del logo */
+      height: auto;            /* Mantiene proporción */
+     }
+     header h1 {
+      margin-left: 140px;      /* Deja espacio para el logo */
+      font-size: 1.8rem;
+      color: var(--color-accent);
+     }
+     header p.subtitle {
+      margin-left: 140px;      /* Alinea con el h1 */
+      font-size: 0.9rem;
+      margin-top: -4px;        /* Levanta un poco la línea */
+     }
+     .menu-toggle {
+      display: none;           /* Visible sólo en móvil */
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-light);
+     }
+     nav ul {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+     }
+     nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: background 0.3s;
+     }
+     nav a:hover {
+      background: var(--color-accent);
+      color: var(--color-bg);
+     }
+     @media (max-width: 600px) {
+      .menu-toggle { display: block; }
+      nav ul {
+        position: relative;
+        top: 0px; /* Debajo del header */
+        right: 20px;
+        flex-direction: column;
+        background: var(--color-bg);
+        padding: 5px;
+        display: none;
+      }
+      nav ul.open { display: flex; }
+     }
+
+     /* --------------------------------------------------
+       Empuja el contenido para no quedar bajo el header
+       -------------------------------------------------- */
+     main {
+      padding-top: 0px;  /* Igual a la altura del header */
+     }
+
+     /* --------------------------------------------------
+       Estilos de secciones
+       -------------------------------------------------- */
+     section {
+      padding: 140px 20px 60px 20px; /* Aumenta el padding superior */
+      max-width: 1000px;
+      margin: 0 auto 40px;
+      border-radius: 8px;
+      scroll-margin-top: 0px; /* Ancla justo debajo del header */
+     }
+     /* Título de sección con márgenes ajustados */
+     .section-title {
+      margin-top: 90px;      /*30% Separa del tope de la sección */
+      margin-bottom: 15px;   /* Separa del contenido siguiente */
+      font-size: 1.8rem;
+      color: var(--color-accent);
+      text-align: center;
+     }
+     /* Fondos por sección */
+      #services {
+  background: url('tumblinkpisaje.png') center center / cover no-repeat;
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  position: relative;
+  overflow: hidden;
+}
+
+#services::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  width: 1200%; /* Suficiente para cubrir y animar sin cortes */
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0) 0%,
+    rgba(0,0,0,0.10) 5%,
+    rgba(0,0,0,0.25) 15%,
+    rgba(0,0,0,0.45) 25%,
+    rgba(0,0,0,0.65) 30%,
+    rgba(0,0,0,0.85) 35%,
+    rgba(0,0,0,0.85) 40%,
+    rgba(0,0,0,0.85) 50%,
+    rgba(0,0,0,0.65) 60%,
+    rgba(0,0,0,0.45) 75%,
+    rgba(0,0,0,0.25) 85%,
+    rgba(0,0,0,0.10) 95%,
+    rgba(0,0,0,0) 100%
+  );
+  transform: translateX(0);
+  animation: waveDark 10s linear infinite;
+}
+
+@keyframes waveDark {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+     #services > * {
+      position: relative;
+      z-index: 1;
+     }
+
+     #about {
+     background: url('tumblinkpisaje.png') center center / cover no-repeat;
+     max-width: 100% !important;
+     margin: 0 !important;
+     border-radius: 0 !important;
+     /* Puedes agregar un color de fondo de respaldo si quieres */
+     }
+
+     #achievements {
+     background: linear-gradient(to right, #2b211e 8%, #e3beb3 100%);
+     max-width: 100% !important;
+     margin: 0 !important;
+     border-radius: 0 !important;
+     }
+     #gallery {
+     background: linear-gradient(to right, #302a2a 8%, #bbb1b1 100%);
+     max-width: 100% !important;
+     margin: 0 !important;
+     border-radius: 0 !important;
+     }
+     #quotes {
+     background: linear-gradient(to right, #100d0d 8%, #7b4c4c 100%);
+     max-width: 100% !important;
+     margin: 0 !important;
+     border-radius: 0 !important;
+     }
+      #contact {
+      background: linear-gradient(to right, #000000 8%, #ddc7c7 100%);
+     max-width: 100% !important;
+     margin: 0 !important;
+     border-radius: 0 !important;
+     }
+      #location {
+        min-height: 100vh;        /* Igual que las otras secciones */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+     background: #ffffff;            /* ✅ Cambia a blanco o el color que prefieras */
+     max-width: 100% !important;
+     margin: 0 !important; 
+     border-radius: 0 !important;
+     padding: 100px 100px;             /* Espaciado interno arriba y a los lados */
+     }
+     .language-selector {  /*STYLE DE BOTON CAMBIO DE IDIOMA*/
+     position: relative;
+     display: inline-block;
+     margin-left: 12px;
+     top: -4px; /* Ajusta este valor para subir el botón */
+     } 
+
+     .lang-toggle {
+     background: transparent;      /* Fondo negro */
+     color: #fff;           /* Letras blancas */
+     border: none;
+     padding: 6px 12px;
+     font-weight: bold;
+     border-radius: 5px;
+     cursor: pointer;
+     transition: background 0.2s, color 0.2s;
+     } 
+     .language-selector .lang-toggle:hover,
+     .language-selector .lang-toggle:focus {
+     background: #fff;      /* Fondo blanco al pasar el mouse */
+     color: #000;           /* Letras negras */
+     }
+
+    .lang-dropdown {
+     display: none;
+     position: absolute;
+     top: 100%;
+     right: 0;
+     background: #fff;
+     color: #000;
+     border: 1px solid #ccc;
+     border-radius: 5px;
+     min-width: 160px;
+     z-index: 1100;
+     padding: 10px;
+     }
+
+.lang-dropdown p {
+  font-weight: bold;
+  margin: 0 0 8px 0;
+  font-size: 0.9rem;
+}
+
+.lang-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lang-dropdown li {
+  padding: 5px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.lang-dropdown li:hover {
+  background-color: #eee;
+}
+
+
+
+    /* Full‐screen vertical y centrado por defecto */
+    #services, #about, #achievements, #gallery, #quotes, #contact {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    /* Galería: alinea al inicio en lugar de centrar vertical */
+    #gallery {
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: linear-gradient(to right, #1d1c1c 8%, #bbb1b1 100%);
+  max-width: 100% !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  padding-top: 50px; /* Ajusta este valor para bajar todo el contenido */
+}
+#gallery .section-title {
+  margin-top: 100px; /* Ajusta este valor para la posición que desees */
+}
+#location .section-location-title {
+  margin-top: 100px; /* Ajusta este valor para la posición que desees */
+}
+
+    /* --------------------------------------------------
+       Formularios y listas
+       -------------------------------------------------- */
+    form {
+      display: grid;
+      gap: 15px;
+    }
+    form input, form textarea, form select {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 5px;
+      
+    }
+    form button {
+      background: var(--color-accent);
+      color: var(--color-bg);
+      padding: 12px;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    form button:hover {
+      opacity: .9;
+    }
+    ul { list-style: inside disc; }
+    li { margin-bottom: 8px; }
+
+    /* Galería de imágenes */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap: 10px;
+      margin-top: 30px; /* Espacio entre el título y las imágenes */
+      justify-content: center; /* 🔧 centra el grid cuando hay espacio */
+    }
+    .gallery-grid img {
+      width: 93%;
+      height: auto;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    /* --------------------------------------------------
+       Estilos específicos para la sección de ubicación
+       -------------------------------------------------- */
+    .section-location-title {
+      font-weight: normal;    /* Quita negritas */
+      font-size: 1.3rem;    /* Cambia el tamaño de letra */
+      text-align: center;
+      margin-bottom: 28px;
+      color: #222222;
+    }
+    .map-frame-container {
+      text-align: center;
+      margin: 0 auto 32px;
+    }
+    .map-btn-container {
+      display: flex;
+      justify-content: center;
+      gap: 48px;           /* Más separación entre botones */
+      margin-bottom: 48px;
+      margin-top: 24px;    /* Más separación arriba */
+      flex-wrap: wrap;
+    }
+    .map-btn {
+      display: inline-block;
+      background: #ededed; /* Gris bajito */
+      color: #313131;
+      font-weight: normal;  /* Cambiado a normal para un look más suave los botones del mapa */
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+      margin-bottom: 0;
+      cursor: pointer;
+    }
+    .map-btn:hover,
+    .map-btn:focus,
+    .map-btn:active {
+      background: #000;
+      color: #fff;
+      outline: none;
+    }
+    @media (max-width: 600px) {
+      .map-btn-container {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+      }
+      .map-btn {
+        width: 90%;
+        text-align: center;
+      }
+    }
+    .contact-info-link {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.2s;
+    }
+    .contact-info-link:hover,
+    .contact-info-link:focus {
+    color: #444444; /* Gris oscuro letras abajo de contacto*/
+    }
+   </style>
+  </head>
+  <!--BUDY-->
+   <body>
+   <!--HEADER-->
+<header>
+  <!-- logo + títulos -->
+  <div class="logo-title" style="display:flex;align-items:center;gap:8px;margin-left:200px;">
+    <img src="Tumblink1.2.png" alt="Logo de Tumblink" style="width:90px;height:auto;">
+    <div style="display:flex;flex-direction:column;">
+      <h1 style="margin:0;font-size:1.8rem;color:var(--color-accent);" data-i18n="brand.name">TumbLink</h1>
+      <p class="subtitle" style="margin:0;font-size:0.9rem;" data-i18n="brand.tagline">Conectividad y energía móvil</p>
+    </div>
+  </div>
+
+  <!-- menú hamburger (móvil) -->
+  <div class="menu-toggle"
+       onclick="document.querySelector('nav ul').classList.toggle('open')"
+       style="font-size:1.5rem;cursor:pointer;display:none;">
+    ☰
+  </div>
+
+  <!-- navegación: el UL VA DENTRO -->
+  <nav>
+    <ul style="display:flex;gap:12px;list-style:none;margin:0;padding:0;">
+      <li><a href="#services" data-i18n="nav.services">Servicios</a></li>
+      <li><a href="#about" data-i18n="nav.about">Quiénes Somos</a></li>
+      <li><a href="#achievements" data-i18n="nav.achievements">Logros</a></li>
+      <li><a href="#gallery" data-i18n="nav.gallery">Galería</a></li>
+      <li><a href="#quotes" data-i18n="nav.quotes">Cotizaciones</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contacto</a></li>
+      <li><a href="#location" data-i18n="nav.map">Mapa</a></li> <!-- Nuevo enlace -->
+    </ul>
+  </nav>
+
+  <!-- selector de idioma AL FINAL para que quede a la derecha -->
+  <div class="language-selector">
+    <button class="lang-toggle" onclick="toggleDropdown()">🌐 EN ▼</button>
+    <div class="lang-dropdown" id="langDropdown">
+      <p data-i18n="language.change">Cambiar idioma</p>
+      <ul>
+        <li onclick="setLanguage('es')" data-i18n="language.es">Español - ES</li>
+        <li onclick="setLanguage('en')" data-i18n="language.en">English - EN</li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+
+<!--MAIN-->
+   <main>
+  <!-- SERVICIOS -->
+  <section id="services">
+    <div class="section-title" data-i18n="services.title">Servicios</div>
+
+    <p style="text-align: left; max-width: 900px; margin: 0 auto 30px; padding-left: 20px;"
+       data-i18n="services.description">
+      Soluciones integrales de cobertura celular, energía portátil y comunicación satelital.
+    </p>
+
+    <ul style="max-width: 900px; margin: 0 0 30px 20px; padding-left: 500px;">
+      <li>
+        <strong data-i18n="services.generators.title">Generadores portátiles</strong>
+        <ul>
+          <li data-i18n="services.generators.item1">Honda EU2200i: 2200W, silencioso.</li>
+          <li data-i18n="services.generators.item2">Generac GP15000E: 15 kW, arranque eléctrico.</li>
+        </ul>
+      </li>
+
+      <li>
+        <strong data-i18n="services.boosters.title">Boosters de señal</strong>
+        <ul>
+          <li data-i18n="services.boosters.item1">SureCall Fusion4Home: interiores 400 m².</li>
+          <li data-i18n="services.boosters.item2">Cel-Fi GO X: para vehículos.</li>
+        </ul>
+      </li>
+
+      <li>
+        <strong data-i18n="services.starlink.title">Starlink Satelital</strong>
+        <ul>
+          <li data-i18n="services.starlink.item1">Antena V2: hasta 220 Mbps.</li>
+          <li data-i18n="services.starlink.item2">Torre portátil de 6 m.</li>
+        </ul>
+      </li>
+
+      <li>
+        <strong data-i18n="services.routers.title">Ruteadores y monitoreo</strong>
+        <ul>
+          <li data-i18n="services.routers.item1">Peplink MAX BR1 Pro: multi-WAN LTE/5G.</li>
+          <li data-i18n="services.routers.item2">MikroTik LtAP R11e-LTE: compacto con GPS.</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section id="about">
+    <div class="section-title" data-i18n="about.title">Quiénes Somos</div>
+
+    <p style="text-align:center; max-width:900px; margin:0 auto 30px;"
+       data-i18n="about.text1">
+      Desde 2018, Tumblink brinda cobertura y energía en sitios remotos, eventos y proyectos industriales.
+      Nuestro equipo combina ingeniería en telecomunicaciones, eléctrica y logística.
+    </p>
+
+    <p style="max-width:900px; margin:0 auto 30px;">
+      <strong data-i18n="about.missionTitle">Misión:</strong>
+      <span data-i18n="about.missionText">Mantenerte siempre conectado con soluciones confiables y soporte 24/7.</span>
+    </p>
+  </section>
+
+  <!-- LOGROS -->
+  <section id="achievements">
+    <div class="section-title" data-i18n="achievements.title">Logros Destacados</div>
+    <ul style="max-width:800px; margin:0 auto 30px;">
+      <li data-i18n="achievements.item1">50+ proyectos completados en México y EE. UU.</li>
+      <li data-i18n="achievements.item2">ExpoTec Monterrey 2024: cobertura interior para 10 000 asistentes.</li>
+      <li data-i18n="achievements.item3">Proyecto minero Sierra Azul: despliegue en 3 semanas.</li>
+      <li data-i18n="achievements.item4">Festival Sonido Extremo 2023: red LTE temporal.</li>
+    </ul>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="gallery">
+    <div class="section-title" data-i18n="gallery.title">Galería de Proyectos</div>
+
+    <p style="text-align:center; max-width:800px; margin:0 auto 5px;"
+       data-i18n="gallery.description">
+      Descubre algunos de los proyectos más destacados que hemos realizado.
+    </p>
+
+    <div class="gallery-grid">
+      <img src="IMAGE/IMAGE1.jpeg" alt="Generador portátil">
+      <img src="IMAGE/IMAGE2.jpeg" alt="Booster de señal">
+      <img src="IMAGE/IMAGE3.jpeg" alt="Antena Starlink">
+      <img src="IMAGE/IMAGE4.jpeg" alt="Rack de redes">
+    </div>
+  </section>
+
+  <!-- COTIZACIONES -->
+  <section id="quotes">
+    <div class="section-title" data-i18n="quotes.title">Solicita tu Cotización</div>
+
+    <form style="max-width: 900px; width: 100%; margin: 0 auto; padding: 0 20px;">
+      <input type="text" name="nombre" placeholder="Nombre completo" required data-i18n-placeholder="form.fullName">
+      <input type="email" name="email" placeholder="Correo electrónico" required data-i18n-placeholder="form.email">
+      <input type="tel" name="telefono" placeholder="Teléfono" required data-i18n-placeholder="form.phone">
+      <input type="text" name="empresa" placeholder="Empresa / Proyecto" required data-i18n-placeholder="form.company">
+
+      <select name="servicio" required data-i18n-placeholder="form.selectService">
+        <option value="" data-i18n="form.optionSelect">Selecciona servicio</option>
+        <option value="generadores" data-i18n="form.optionGenerators">Generadores</option>
+        <option value="boosters" data-i18n="form.optionBoosters">Boosters Celular</option>
+        <option value="starlink" data-i18n="form.optionStarlink">Starlink</option>
+        <option value="monitoreo" data-i18n="form.optionMonitoring">Monitoreo</option>
+      </select>
+
+      <textarea name="detalle" rows="4" placeholder="Detalles adicionales" data-i18n-placeholder="form.details"></textarea>
+
+      <button type="submit" style="padding: 12px; font-size: 1rem; font-weight: bold; width: 100%; border-radius: 5px;"
+              data-i18n="form.sendQuote">
+        Enviar Cotización
+      </button>
+    </form>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section id="location">
+  <h2 class="section-location-title" data-i18n="location.ourOffices">
+    Nuestras oficinas
+  </h2>
+  <div class="map-frame-container">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3457.6144006221083!2d-103.1368607244202!3d32.70261188837721!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86fdabccfb0c0b6d%3A0x2349a3ddcb64613e!2sHobbs%2C%20NM!5e0!3m2!1ses-419!2sus!4v1721472873771!5m2!1ses-419!2sus"
+      allowfullscreen
+      loading="lazy"
+      style="
+        display:block;
+        margin:0 auto;
+        width:800px;
+        max-width:100%;
+        height:500px;
+        border:none;
+        border-radius:10px;
+      "
+    ></iframe>
+  </div>
+
+    
+    <div class="map-btn-container">
+      <a
+        href="https://www.google.com/maps/dir/?api=1&destination=32.70261188837721,-103.1368607244202"
+        target="_blank"
+        class="map-btn"
+        data-i18n="location.getDirections"
+      >
+        Cómo llegar
+      </a>
+  
+      <a href="#contact" class="map-btn" data-i18n="location.contactUs">
+        Contáctanos
+      </a>
+      <a href="tel:+19152999953" class="map-btn" data-i18n="location.callUs">
+      Llámanos
+      </a>
+    </div>
+  
+</section>
+
+
+  <!-- CONTACTO -->
+  <section id="contact">
+    <div class="section-title" data-i18n="contact.title">Contacto</div>
+
+    <form action="mailto:contacto@Tumblink.com" method="POST" enctype="text/plain"
+          style="max-width: 900px; width: 100%; margin: 0 auto; padding: 0 20px;">
+      <input type="text" name="nombre" placeholder="Nombre completo" required data-i18n-placeholder="form.fullName">
+      <input type="email" name="email" placeholder="Tu correo electrónico" required data-i18n-placeholder="form.email">
+      <input type="tel" name="telefono" placeholder="Tu teléfono" data-i18n-placeholder="form.phone">
+      <textarea name="mensaje" rows="4" placeholder="Tu mensaje" data-i18n-placeholder="form.message"></textarea>
+
+      <button type="submit" style="padding: 12px; font-size: 1rem; font-weight: bold; width: 100%; border-radius: 5px;"
+              data-i18n="form.sendMessage">
+        Enviar Mensaje
+      </button>
+    </form>
+
+    <p style="text-align:center; margin-top: 20px;">
+    <strong data-i18n="contact.addressTitle">Dirección:</strong> 
+    <a href="#location" class="contact-info-link" data-i18n="contact.address">Hobbs, Nuevo México</a><br>
+    <strong data-i18n="contact.phoneTitle">Tel:</strong> 
+    <a href="tel:+19152999953" class="contact-info-link" data-i18n="contact.phone">+1 (915) 299-9953</a><br>
+    <strong data-i18n="contact.emailTitle">Email:</strong> 
+    <a href="mailto:contacto@Tumblink.com" class="contact-info-link" data-i18n="contact.email">contacto@Tumblink.com</a>
+    </p>
+  </section>
+</main>
+
+<!--SCRIPT-->
+   <!--MENU JS PARA CAMBIO DE IDIOMA-->
+   <script>
+  // Diccionario de traducciones
+  const translations = {
+  es: {
+    "brand.name": "TumbLink",
+    "brand.tagline": "Conectividad y energía móvil",
+
+    "nav.services": "Servicios",
+    "nav.about": "Quiénes Somos",
+    "nav.achievements": "Logros",
+    "nav.gallery": "Galería",
+    "nav.quotes": "Cotizaciones",
+    "nav.contact": "Contacto",
+
+    "language.change": "Cambiar idioma",
+    "language.es": "Español - ES",
+    "language.en": "English - EN",
+
+    "services.title": "Servicios",
+    "services.description": "Soluciones integrales de cobertura celular, energía portátil y comunicación satelital.",
+    "services.generators.title": "Generadores portátiles",
+    "services.generators.item1": "Honda EU2200i: 2200W, silencioso.",
+    "services.generators.item2": "Generac GP15000E: 15 kW, arranque eléctrico.",
+    "services.boosters.title": "Boosters de señal",
+    "services.boosters.item1": "SureCall Fusion4Home: interiores 400 m².",
+    "services.boosters.item2": "Cel-Fi GO X: para vehículos.",
+    "services.starlink.title": "Starlink Satelital",
+    "services.starlink.item1": "Antena V2: hasta 220 Mbps.",
+    "services.starlink.item2": "Torre portátil de 6 m.",
+    "services.routers.title": "Ruteadores y monitoreo",
+    "services.routers.item1": "Peplink MAX BR1 Pro: multi-WAN LTE/5G.",
+    "services.routers.item2": "MikroTik LtAP R11e-LTE: compacto con GPS.",
+
+    "about.title": "Quiénes Somos",
+    "about.text1": "Desde 2018, Tumblink brinda cobertura y energía en sitios remotos, eventos y proyectos industriales. Nuestro equipo combina ingeniería en telecomunicaciones, eléctrica y logística.",
+    "about.missionTitle": "Misión:",
+    "about.missionText": "Mantenerte siempre conectado con soluciones confiables y soporte 24/7.",
+
+    "achievements.title": "Logros Destacados",
+    "achievements.item1": "50+ proyectos completados en México y EE. UU.",
+    "achievements.item2": "ExpoTec Monterrey 2024: cobertura interior para 10 000 asistentes.",
+    "achievements.item3": "Proyecto minero Sierra Azul: despliegue en 3 semanas.",
+    "achievements.item4": "Festival Sonido Extremo 2023: red LTE temporal.",
+
+    "gallery.title": "Galería de Proyectos",
+    "gallery.description": "Descubre algunos de los proyectos más destacados que hemos realizado.",
+
+    "quotes.title": "Solicita tu Cotización",
+
+    "form.fullName": "Nombre completo",
+    "form.email": "Correo electrónico",
+    "form.phone": "Teléfono",
+    "form.company": "Empresa / Proyecto",
+    "form.selectService": "Selecciona servicio",
+    "form.optionSelect": "Selecciona servicio",
+    "form.optionGenerators": "Generadores",
+    "form.optionBoosters": "Boosters Celular",
+    "form.optionStarlink": "Starlink",
+    "form.optionMonitoring": "Monitoreo",
+    "form.details": "Detalles adicionales",
+    "form.sendQuote": "Enviar Cotización",
+
+    "location.title": "Oficinas en Hobbs, Nuevo México",
+    "location.getDirections": "Cómo llegar",
+    "location.contactUs": "Contáctanos",
+    "location.ourOffices": "Nuestras oficinas",
+    "location.callUs": "Llámanos",
+
+
+    "contact.title": "Contacto",
+    "form.message": "Tu mensaje",
+    "form.sendMessage": "Enviar Mensaje",
+
+    "contact.addressTitle": "Dirección:",
+    "contact.address": "Hobbs, Nuevo México",
+    "contact.phoneTitle": "Tel:",
+    "contact.phone": "+1 (915) 299-9953",
+    "contact.emailTitle": "Email:",
+    "contact.email": "contacto@Tumblink.com"
+  },
+
+  en: {
+    "brand.name": "TumbLink",
+    "brand.tagline": "Mobile connectivity & power",
+
+    "nav.services": "Services",
+    "nav.about": "About Us",
+    "nav.achievements": "Achievements",
+    "nav.gallery": "Gallery",
+    "nav.quotes": "Quotes",
+    "nav.contact": "Contact",
+
+    "language.change": "Change language",
+    "language.es": "Spanish - ES",
+    "language.en": "English - EN",
+
+    "services.title": "Services",
+    "services.description": "End-to-end cellular coverage, portable power, and satellite communications.",
+    "services.generators.title": "Portable Generators",
+    "services.generators.item1": "Honda EU2200i: 2200W, quiet.",
+    "services.generators.item2": "Generac GP15000E: 15 kW, electric start.",
+    "services.boosters.title": "Signal Boosters",
+    "services.boosters.item1": "SureCall Fusion4Home: indoor coverage up to 400 m².",
+    "services.boosters.item2": "Cel-Fi GO X: for vehicles.",
+    "services.starlink.title": "Starlink Satellite",
+    "services.starlink.item1": "V2 Dish: up to 220 Mbps.",
+    "services.starlink.item2": "Portable 6 m tower.",
+    "services.routers.title": "Routers & Monitoring",
+    "services.routers.item1": "Peplink MAX BR1 Pro: multi-WAN LTE/5G.",
+    "services.routers.item2": "MikroTik LtAP R11e-LTE: compact with GPS.",
+
+    "about.title": "About Us",
+    "about.text1": "Since 2018, Tumblink has delivered coverage and power for remote sites, events, and industrial projects. Our team blends telecom, electrical, and logistics engineering.",
+    "about.missionTitle": "Mission:",
+    "about.missionText": "Keep you always connected with reliable solutions and 24/7 support.",
+
+    "achievements.title": "Key Achievements",
+    "achievements.item1": "50+ projects completed across Mexico and the U.S.",
+    "achievements.item2": "ExpoTec Monterrey 2024: indoor coverage for 10,000 attendees.",
+    "achievements.item3": "Sierra Azul mining project: deployed in 3 weeks.",
+    "achievements.item4": "Sonido Extremo Festival 2023: temporary LTE network.",
+
+    "gallery.title": "Project Gallery",
+    "gallery.description": "Explore some of our most notable deployments.",
+
+    "quotes.title": "Request a Quote",
+
+    "form.fullName": "Full name",
+    "form.email": "Email",
+    "form.phone": "Phone",
+    "form.company": "Company / Project",
+    "form.selectService": "Select a service",
+    "form.optionSelect": "Select a service",
+    "form.optionGenerators": "Generators",
+    "form.optionBoosters": "Cell Boosters",
+    "form.optionStarlink": "Starlink",
+    "form.optionMonitoring": "Monitoring",
+    "form.details": "Additional details",
+    "form.sendQuote": "Send Quote",
+
+    "location.title": "Offices in Hobbs, New Mexico",
+    "location.getDirections": "Directions",
+    "location.contactUs": "Contact us",
+    "location.ourOffices": "Our Offices",
+    "location.callUs": "Call Us",
+
+    "contact.title": "Contact",
+    "form.message": "Your message",
+    "form.sendMessage": "Send Message",
+
+    "contact.addressTitle": "Address:",
+    "contact.address": "Hobbs, New Mexico",
+    "contact.phoneTitle": "Tel:",
+    "contact.phone": "+1 (915) 299-9953",
+    "contact.emailTitle": "Email:",
+    "contact.email": "contacto@Tumblink.com"
+  }
+};
+
+  function applyTranslations(lang) {
+    const dict = translations[lang] || translations.es;
+
+    // 1) Nodos con texto interior
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+
+    // 2) Placeholders
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+    });
+
+    // 3) title
+    document.querySelectorAll("[data-i18n-title]").forEach(el => {
+      const key = el.getAttribute("data-i18n-title");
+      if (dict[key] !== undefined) el.setAttribute("title", dict[key]);
+    });
+
+    // 4) alt
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+      const key = el.getAttribute("data-i18n-alt");
+      if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+    });
+  }
+
+  function toggleDropdown() {
+    const dropdown = document.getElementById("langDropdown");
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+  }
+
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+    // Texto del botón
+    const btn = document.querySelector('.lang-toggle');
+    if (btn) btn.textContent = (lang === 'es' ? '🌐 ES ▼' : '🌐 EN ▼');
+
+    // Aplicar traducciones
+    applyTranslations(lang);
+
+    // Cerrar menú y persistir preferencia
+    const dropdown = document.getElementById("langDropdown");
+    if (dropdown) dropdown.style.display = "none";
+    try { localStorage.setItem("lang", lang); } catch(e) {}
+  }
+
+  // Cerrar el dropdown si se clickea fuera
+  document.addEventListener("click", function(e) {
+    const dropdown = document.getElementById("langDropdown");
+    const toggle = document.querySelector('.lang-toggle');
+    if (!dropdown || !toggle) return;
+    if (!toggle.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.style.display = "none";
+    }
+  });
+
+  // Al cargar, aplicar idioma guardado o el del <html lang="...">
+  document.addEventListener("DOMContentLoaded", () => {
+    const saved = (() => { try { return localStorage.getItem("lang"); } catch(e){ return null; } })();
+    const initial = saved || document.documentElement.lang || 'es';
+    setLanguage(initial);
+  });
+</script>
+
+  </body>
+</html>
